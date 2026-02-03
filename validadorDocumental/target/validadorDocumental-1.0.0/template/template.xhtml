@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js" xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<meta charset="utf-8" />
+	<title><ui:insert name="title">Sistema de Verificación de Documentos de AGROIDEAS On-Line</ui:insert></title>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta http-equiv="X-UA-Compatible" content="IE=7,8,9" />
+	<link rel="shortcut icon" type="image/x-icon"
+		href="#{request.contextPath}/faces/resources/img/favicon.ico" />
+	<h:outputStylesheet name="bootstrap.min.css" library="css"/>
+	<h:outputStylesheet name="fonts.css" library="css"/>
+	<h:outputStylesheet name="styles.css" library="css"/>
+	<h:outputStylesheet name="css_font/fontello.css" library="css"/>
+	<h:outputStylesheet name="css_font/animation.css" library="css"/>
+	<h:outputStylesheet name="font-awesome.min.css" library="css"/>
+	<h:outputStylesheet name="main.css" library="css"/>
+	<h:outputStylesheet name="main2.css" library="css"/>
+	<h:outputStylesheet name="jquery.realperson.css" library="css"/>
+	
+	<h:outputScript name="prefixfree.min.js" library="js"/>
+	<h:outputScript name="barrarScroll.js" library="js"/>
+	<h:outputScript name="bootstrap.min.js" library="js"/>
+	<h:outputScript name="main/app.js" library="js"/>
+	<h:outputScript name="validator.js" library="js"/>
+	<h:outputScript name="primefaces-locale-es.js" library="js"/>
+	<h:outputScript name="modernizr.js" library="js"/>
+	<h:outputScript name="browser.js" library="js"/>	
+	<h:outputScript name="scripts.js" library="js"/>
+    <h:outputScript name="jquery.plugin.min.js" library="js"/>
+	<h:outputScript name="jquery.realperson.min.js" library="js"/>
+	
+	
+	
+	<h:outputText
+		value="&lt;!--[if IE 7]&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;fontello-ie7.css&quot; /&gt;&lt;![endif]--&gt;"
+		escape="false" />
+
+	<h:outputText
+		value="&lt;!--[if lte IE 7]&gt;&lt;link rel=&quot;stylesfont-awesome.min.cssheet&quot; href=&quot;ie6-ie7.css&quot; /&gt;&lt;![endif]--&gt;"
+		escape="false" />
+
+	<h:outputText>
+		<!-- <link type="text/css" rel="stylesheet" href="./css/ie.css"/> -->
+	</h:outputText>
+
+	
+	<ui:insert name="headCont"></ui:insert>
+
+</h:head>
+<h:body>
+
+	<!-- HEADER END-->
+	<div class="navbar navbar-inverse set-radius-zero">
+		<div class="container">
+			<div class="navbar-header">
+				<button type="button" class="navbar-toggle" data-toggle="collapse"
+					data-target=".navbar-collapse">
+					<span class="icon-bar"></span> <span class="icon-bar"></span> <span
+						class="icon-bar"></span>
+				</button>
+				<!-- <a id="box-logo" class="navbar-brand" href="../inicio/home.xhtml">
+					servir </a> -->
+			</div>
+
+			<div class="left-div">
+				<span>Consulta en Línea de Documentos</span> <small>Versión 1.0.0.1</small>
+			</div>
+		</div>
+	</div>
+	<!-- LOGO HEADER END-->
+	<div class="content-wrapper box_main_app">
+
+
+		<div id="box-main-container" class="container row-offcanvas">
+
+
+			<div id="main-content-sidel">
+				<div class="row">
+					<span id="btn-hidden-conten" class="icon-cancel"></span>
+					<div class="col-md-12">
+						<h4 class="page-head-line">
+							<i id="btnCancelWindow" class="icon-cancel"></i>
+							<ui:insert name="titlePages">
+								<span></span>
+							</ui:insert>
+						</h4>
+					</div>
+				</div>
+				<ui:insert name="content">
+
+				</ui:insert>
+			</div>
+		</div>
+	</div>
+
+	<!-- CONTENT-WRAPPER SECTION END-->
+	<footer>
+		<h:outputScript name="jquery.jtime.js" library="js"/>
+	<script>
+
+	    $(document).ready(function(){
+	      $('#time_box').jTime();
+	
+	      setTimeout(function() { $('[id$=mr-upload-messages]').hide(1000); }, 30000);
+	      
+	    });
+	    
+	    $(function() {
+	        $('#defaultReal').realperson();
+	    });
+
+	</script>
+	
+	<script type="text/javascript">
+		function hideCaptcha(){
+			//document.getElementById('pnlExpediente').style.display = "none";
+			//null
+			//document.getElementById('formExpediente_buscar:tViewGeneral:captchaExp').style.display = "none";
+			//alert(document.getElementById('formExpediente_buscar:tViewGeneral'));
+		    //$('#defaultReal').hide();
+		    alert('metodo hidCaptcha()');
+		}
+	</script>
+
+	<script type="text/javascript">
+		function callCaptcha(){
+		    $('#defaultReal').realperson();
+		}
+	</script>
+	
+		<div class="grisFooter">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6" style="margin-top: 6px;">
+						<p>
+							<!-- <small>Aplicativo Administrado por la Oficina de
+								Tecnología de la Información</small> -->
+								<small>AGROIDEAS - Derechos Reservados</small>
+								
+						</p>
+						<p>
+							<small>Av. Javier Prado Oeste N° 2442	Urb. Orrantia, Magdalena del Mar 
+							</small>
+						</p>
+						<p>
+							<small><span class="icon-mobile"></span>Central Telefónica: T. (511) 225-9005 
+						 | <span class="glyphicon glyphicon-envelope"></span>
+								mesadepartesf@agoideas.gob.pe </small>
+						</p>
+						<p>
+							<small><span class="icon-mobile"></span>Trámite Documentario: (511) 3113959 - (511) 6305650 
+							<span class="glyphicon glyphicon-envelope"></span>
+							</small>
+						</p>
+					</div>
+					<div class="col-md-6 text-right">
+					<p>
+							<small>Aplicativo Administrado por la Oficina de
+								Tecnología de la Información</small>
+								
+								
+						</p>
+						<!-- <img src="../../resources/img/img_inst.png" alt="" width="340px"
+							style="padding: 10px 0" /> -->
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="redFooter">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6">
+						<span>AGROIDEAS -
+							Todos los derechos reservados</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!-- FOOTER SECTION END-->
+	<!-- JAVASCRIPT AT THE BOTTOM TO REDUCE THE LOADING TIME  -->
+	<!-- CORE JQUERY SCRIPTS -->
+	<!--     <script src="assets/js/jquery-1.11.1.js"></script> -->
+	<!-- BOOTSTRAP SCRIPTS  -->
+	<!--     <script src="assets/js/bootstrap.js"></script> -->
+
+	<ui:insert name="footerCont"></ui:insert>
+</h:body>
+</html>

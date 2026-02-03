@@ -1,0 +1,15 @@
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\bean\TipoDocumento.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\controller\BaseController.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\dao\impl\cons\ConstantesUtil.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\bean\Expediente.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\dao\impl\ExpedienteDaoImpl.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\controller\CVerificaExpediente.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\util\validator\VO.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\service\impl\ExpedienteServiceImp.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\bean\SortDescargo.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\dao\IExpedienteDao.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\servlet\DocumentoAdjuntoServlet.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\util\validator\Utilitarios.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\dao\impl\cons\ExpedienteConst.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\service\IExpedienteService.java
+C:\Users\soportesgd\Desktop\AGROIDEAS\COMPARTIDOS\Fuentes\validadorDocumental\src\main\java\pe\gob\segdi\validadorDocumental\bean\Anexo.java

@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:composite="http://java.sun.com/jsf/composite"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:p="http://primefaces.org/ui">
+
+
+<h:head>
+	<title>ONGEI</title>
+   	
+</h:head>
+
+<h:body>
+	<f:view>
+    	<p:layout fullPage="true">
+    		
+    		    		
+    		<p:layoutUnit position="center"  > 
+    		<p:spacer style="height:50px"/>
+    			<h:form id="frmLogin">
+    				<p:selectOneMenu id="txtipoDocumento"
+						value="#{cVerificaExpediente.expediente.cod_tipo_doc}"
+						styleClass="form-control style-select">
+						<f:selectItems
+							value="#{cVerificaExpediente.listaTipoDocumento}"
+							var="lista" itemValue="#{lista.co_tipo_doc}"
+							itemLabel="#{lista.desc_tipo_doc}" />
+					</p:selectOneMenu>
+					
+					<p:commandButton 
+									id="btnIngresar" 
+									value="Aceptar" 
+									action="#{cVerificaExpediente.listado()}" 
+									ajax="false"
+									icon="ui-icon-newwin">
+									<f:param value=""/>
+									</p:commandButton>
+             
+    			</h:form> 
+    		</p:layoutUnit>
+    		
+    			
+    		
+    		<p:layoutUnit position="south" size="50" resizable="false" closable="false" collapsible="false" style="text-align: center;vertical-align: middle;">  
+				<h:panelGrid columns="1" style="width: 100%; text-align:center" >
+					<h:outputText value="CopyRight © Secretaría de Gobierno Digital - SeGDI" />
+					<h:outputText value="Jr. Carabaya S/N" />        		  
+				</h:panelGrid>
+			</p:layoutUnit>
+    	</p:layout>
+    	
+    	
+	</f:view>
+	
+</h:body>
+    
+</html>

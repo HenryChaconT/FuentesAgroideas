@@ -1,0 +1,202 @@
+<ui:composition template="../template/template.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+	<ui:define name="title">
+        .:Bienvenido a Verifica Documento DP:.
+    </ui:define>
+
+	<ui:define name="headCont">
+		<script>
+		  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+		  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+		  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+		  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+		
+		  ga('create', 'UA-94075305-1', 'auto');
+		  ga('send', 'pageview');
+		</script>
+	</ui:define>
+
+	<ui:define name="titlePages">
+		<span>Sistema de Verificación de AGROIDEAS On-Linea</span>
+	</ui:define>
+
+
+	<ui:define name="content">
+		<div class="row">
+			<!-- LOGO HEADER END-->
+
+			<h:form id="formListaExpediente">
+				<p:growl id="mensaje" showDetail="true" sticky="false" life="5000" />
+				<!-- <div class="row box-mb">
+					<div class="col-sm-2 box-table-class">
+					</div>
+					<div class="col-sm-8 box-table-class">
+						<div
+							class="col-sm-12 box-btn-tab text-right box-main-btn xx_box-btn">
+								<p:outputLabel id="txEncontradoExp" styleClass="control-label"
+									value="Se ha(n) encontrado #{busquedaMB.expedientes.size()} resultado(s)."></p:outputLabel>
+
+							<p:commandButton id="btnAtras" value="Retroceder"
+								action="#{busquedaMB.regresarInicio}" actionListener="#{busquedaMB.init}"
+								onclick="PF('statusDialog').show()"
+								oncomplete="PF('statusDialog').hide()"
+								styleClass="btn btn-default btn-sensitive btn-buscar"
+								ajax="true" />
+
+						</div>
+
+						
+					</div>
+				</div> -->
+				
+				<p:confirmDialog message="Validación de Usuario"
+								 id="idGrpValidarUsuario" 
+						         showEffect="fade"
+                                 styleClass="modal-confirmation"						                 
+						         modal="true"
+						         hideEffect="explode" 
+						         widgetVar="grpValidarUsuario"
+						         width="25%"
+						         style="left:650.5px"
+						         >
+						         
+						         <div class="row" style="margin-left: 15px; margin-top: 5px; margin-bottom: 10px; margin-right: 15px; line-height: 160%;">             
+                                 	<h:outputText value="Nro. Expediente:" />
+									<br />
+									
+									
+									<p:panel id="pnlPanel" styleClass="clearPanelStyle">
+									
+									<p:panel id="pnlAdministrado" styleClass="clearPanelStyle" rendered="#{busquedaMB.swValidacionAdministrado}">
+							        	<div class="row box-mb">
+							        	
+							        		<div class="col-sm-3">
+							        		</div>
+							        	
+				 							<div class="col-sm-4">
+				 								<div class="form-group">
+				 									<h:outputLabel for="dni" value="DNI/CEX: " styleClass="control-label"/> 
+				 									<p:inputText autocomplete="off" id="dni"  styleClass="form-control" maxlength="12" onkeypress="return onlyNumber(event)"
+			                                                	 value="#{busquedaMB.tmpDniCexAdministrado}" />
+				 								</div>
+				 							</div>
+				 							
+				 							<div class="col-sm-4">
+				 								<div class="form-group">
+				 									<h:outputLabel for="fecNac" value="Fecha de nacimiento: " styleClass="control-label"/>
+				 									<p:calendar id="fecNac" locale="es" pattern="dd/MM/yyyy" mask="true"
+					                                       value="#{busquedaMB.tmpFechaNacAdministrado}" />
+<!-- 					                                       
+													<span class="input-group-addon">
+					                           			<span class="fa fa-calendar-o"></span>
+					                           		</span>
+ -->					                           		
+<!-- 				 									
+				 									<p:inputText autocomplete="off" id="fecNac"  styleClass="form-control"
+			                                                	 value="A" />
+ -->			                                                	 
+				 								</div>
+				 							</div>
+				 							
+			 							</div>
+							        </p:panel>
+									
+									<p:panel id="pnlEntidad" styleClass="clearPanelStyle" rendered="#{!busquedaMB.swValidacionAdministrado}">
+							        	<div class="row box-mb">
+							        	
+							        		<div class="col-sm-3">
+							        		</div>
+							        	
+				 							<div class="col-sm-4">
+				 								<div class="form-group">
+				 									<h:outputLabel for="ruc" value="RUC: " styleClass="control-label"/> 
+				 									<p:inputText autocomplete="off" id="ruc"  styleClass="form-control" maxlength="11" onkeypress="return onlyNumber(event)"
+			                                                			 value="#{busquedaMB.tmpRucEntidad}" />
+				 								</div>
+				 							</div>
+				 							
+				 							<div class="col-sm-4">
+				 								<div class="form-group">
+				 									<h:outputLabel for="fecElev" value="Fecha elevación: " styleClass="control-label"/>      			 
+			                                        <p:calendar id="fecElev" locale="es" pattern="dd/MM/yyyy" mask="true"
+					                                       value="#{busquedaMB.tmpFechaElevRecurso}" />
+				 								</div>
+				 							</div>
+				 							
+			 							</div>
+							        </p:panel>
+							        
+							        <br />
+							        
+							        <p:panel id="pnlBotonesValidacion" styleClass="clearPanelStyle">
+							        	<div class="row box-mb" >
+			                            	<div class="col-sm-12 box-btn-tab text-right box-main-btn xx_box-btn">
+			                            		<p:commandButton title="Validar" 
+												         value="Validar" 
+												         actionListener="#{busquedaMB.validarUsuario}"
+	                                                     styleClass="btn btn-primary btn-sensitive" 
+												         
+												         /> 
+												                         
+												<p:commandButton title="Cancelar" 
+	                                                     styleClass="btn btn-default btn-sensitive btn-buscar"
+												         value="Cancelar" 
+												         actionListener="#{busquedaMB.cancelarValidacionUsuario}"
+												         />
+			                            	</div>
+			                            </div>
+						        	</p:panel>	
+						        	
+						        	</p:panel>
+						        	
+									
+<!-- 									
+									<h:outputText value="Seleccione su tipo de Usuario y complete los campos requeridos:"/>
+                                 	<br />
+  -->                                	
+                                 </div>
+<!--						       
+							      <div class="row box-mb">
+			 						<div class="col-sm-2">
+ 			 						
+				                        <div id="box-check-it" class="form-group">
+											<h:outputLabel for="busqueda" styleClass="control-label" value="Tipo usuario:" />
+										</div>
+ 										
+			                        </div>		
+									<div class="col-sm-9">
+				                    	<div id="box-check-it" class="form-group">		
+											<p:selectOneRadio id="busqueda" value="S" styleClass="checkbox-inline">
+												<f:selectItem itemLabel="Entidad" itemValue="ENT" />
+												<f:selectItem itemLabel="Administrado" itemValue="ADMIN" />														
+											</p:selectOneRadio>
+										</div>
+			                         </div>
+								 </div>
+-->
+								
+								<p:panel id="pnlMsjError" styleClass="clearPanelStyle">
+							        <div class="row box-mb">
+										<div id="box-msg-lbl" class="col-sm-9" style="margin-left: 15px">
+	                                         <p:outputLabel  id="mensajeValidacionError" 
+	                                                         rendered="#{busquedaMB.swMsjPopUpError}"
+	                                                         value="#{busquedaMB.msjPopUpError}"
+	                                                         styleClass="icon-attention icon-error"
+	                                                         style="color:red" />                                                    
+	                                    </div>
+									</div>
+						        </p:panel>
+						        
+						         
+				</p:confirmDialog>
+				
+			</h:form>
+
+		</div>
+	</ui:define>
+
+</ui:composition>

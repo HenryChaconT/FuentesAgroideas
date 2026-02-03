@@ -1,0 +1,15 @@
+pe\gob\segdi\validadorDocumental\dao\IExpedienteDao.class
+pe\gob\segdi\validadorDocumental\bean\TipoDocumento.class
+pe\gob\segdi\validadorDocumental\service\IExpedienteService.class
+pe\gob\segdi\validadorDocumental\bean\Expediente.class
+pe\gob\segdi\validadorDocumental\bean\Anexo.class
+pe\gob\segdi\validadorDocumental\controller\BaseController.class
+pe\gob\segdi\validadorDocumental\dao\impl\cons\ConstantesUtil.class
+pe\gob\segdi\validadorDocumental\util\validator\Utilitarios.class
+pe\gob\segdi\validadorDocumental\servlet\DocumentoAdjuntoServlet.class
+pe\gob\segdi\validadorDocumental\service\impl\ExpedienteServiceImp.class
+pe\gob\segdi\validadorDocumental\controller\CVerificaExpediente.class
+pe\gob\segdi\validadorDocumental\dao\impl\cons\ExpedienteConst.class
+pe\gob\segdi\validadorDocumental\util\validator\VO.class
+pe\gob\segdi\validadorDocumental\dao\impl\ExpedienteDaoImpl.class
+pe\gob\segdi\validadorDocumental\bean\SortDescargo.class

@@ -1,0 +1,364 @@
+<ui:composition template="../template/template.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:pe="http://primefaces.org/ui/extensions">
+
+	<ui:define name="title">
+        .:Bienvenido a Verifica Documento DP:.
+    </ui:define>
+
+	<ui:define name="headCont">
+
+		<script type="text/javascript">  
+		function validatecla(tipo, textbox) {
+			var tecla;
+			if (navigator.appName.indexOf("Netscape") != -1) {
+				tecla = event.which;
+			} else {
+				tecla = event.keyCode;
+			}
+			var key = String.fromCharCode(tecla);
+			var numeros = "0123456789";
+			var letras = "AaBbCcDdEeFfGgHhIiJjKkLlMm\xd1\xf1NnOoPpQqRrSsTtUuVvWwXxYyZz ";
+			var texto = letras + ",;._-";
+			var codigo = letras + numeros + "-_#.@";
+			var alfanum = letras + numeros;
+
+			if (tipo == "letras") {
+							
+				if (tecla == 32) {
+					return true;
+				}
+				if (letras.indexOf(key) != -1) {
+					return true;
+				}
+				return false;
+			}
+			if (tipo == "texto") {
+				if (tecla == 32) {
+					return true;
+				}
+				if (texto.indexOf(key) != -1) {
+					return true;
+				}
+				return false;
+			}
+			if (tipo == "enteros") {
+ 				
+				if (tecla == 13) {			
+					return true;
+				}
+			
+				if (numeros.indexOf(key) != -1) {
+					return true;
+				} else {
+					return false;
+				}
+			}
+			if (tipo == "alfanumerico") {
+				if (alfanum.indexOf(key) != -1) {
+					return true;
+				} else {
+					return false;
+				}
+			}
+			if (tipo == "codigo") {
+				if (codigo.indexOf(key) != -1) {
+					return true;
+				} else {
+					return false;
+				}
+			}
+			if (tipo == "decimales") {
+				if (numeros.indexOf(key) != -1) {
+					return true;
+				}
+				var cadena = textbox.value;
+					//if (cadena.indexOf(',') != -1 )
+				if (cadena.indexOf(".") != -1) {
+					return false;
+				} 
+					//if (tecla == 44) // ","
+				if (tecla == 46) { // "."
+				}
+				return true;
+				return false;
+			}
+			if (tipo == "NoNumeros") {
+				if (tecla == 32) {
+					return true;
+				}
+				if (numeros.indexOf(key) != -1) {
+					return false;
+				}
+				return true;
+			}
+		}  
+		</script>
+		
+		<script>
+		  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+		  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+		  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+		  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+		
+		  ga('create', 'UA-94075305-1', 'auto');
+		  ga('send', 'pageview');
+		</script>
+		
+	</ui:define>
+
+	<ui:define name="titlePages">
+		<span>Sistema de Verificación de AGROIDEAS
+			On-Line</span>
+	</ui:define>
+
+	<ui:define name="urlNavegacion">
+
+	</ui:define>
+
+	<ui:define name="content">
+		<div class="row">
+			<!-- LOGO HEADER END-->
+			<h:form id="formExpediente_buscar" class="panel-body sinBorde" onkeypress="if (event.keyCode == 13) { return false; }">
+				<p:tabView>
+					<p:tab>
+						<p:panel id="pnlExpediente" style="margin-bottom:30%" styleClass="pnlAll bordeRojo">
+							<!-- h:form id="formExpediente_buscar"-->							
+							<p:growl id="mensajeExp" showDetail="true" sticky="false" life="5000" />
+							<fieldset>
+								<legend>Buscar</legend>
+							<div class="row box-mb">	
+								<div class="row box-mb">																	
+									<div class="col-sm-8" style="">
+										<div class="form-group">
+											<div style="height: 15px"></div>
+											&#160;
+											<img src="../resources/img/question.png" alt="" />
+											<h:outputText
+												value="  Si tiene dudas sobre cómo realizar la verificacion de documento, presione "
+												style="font-style: italic; font-size: 13px;" />
+											<h:outputText id="informacion" value="aquí"
+												style="font-style: italic; cursor: pointer; text-decoration: underline; color: #BA0400; font-size: 13px;" />
+											<p:tooltip id="toolTipContent" for="informacion"
+												position="top">												
+												<img  height="600px" src="../resources/img/modelo.png"  alt=""/>
+											</p:tooltip>
+										</div>									
+									</div>									
+																
+								</div>
+							</div>
+								<div class="row box-mb">
+									<div class="col-sm-4">
+										<div class="form-group">
+											<div style="height: 25px"></div>
+											<h:outputLabel for="txtipoDocumento"
+												value="Tipo de Documento : " styleClass="control-label" />
+											<p:selectOneMenu id="txtipoDocumento"
+												value="#{cVerificaExpediente.expediente.co_tipo_doc}"
+												styleClass="form-control style-select">
+												<f:selectItems
+													value="#{cVerificaExpediente.listaTipoDocumento}"
+													var="lista" itemValue="#{lista.co_tipo_doc}"
+													itemLabel="#{lista.desc_tipo_doc}" />
+											</p:selectOneMenu>
+										</div>
+									</div>
+									<div class="col-sm-4">
+										<div class="form-group">
+											<div style="height: 25px"></div>
+											<h:outputLabel for="txnumerodocumento"
+												value="Nro. de Documento : " styleClass="control-label" />
+											<p:inputText id="txnumerodocumento"
+												value="#{cVerificaExpediente.expediente.nu_doc}"
+												maxlength="50"
+												styleClass="form-control input" size="8" tabindex="2" />
+											<p:watermark for="txnumerodocumento"
+												value="ingrese numero de documento" />
+										</div>
+									</div>
+									<div class="col-sm-4">
+										<div class="form-group">
+											<div style="height: 25px"></div>
+											<h:outputLabel for="txcodverificacion"
+												value="Código de Verificación : " styleClass="control-label" />
+											<p:inputText id="txcodverificacion"
+												value="#{cVerificaExpediente.expediente.clave_doc}"
+												maxlength="7" minlength="7"												
+												styleClass="form-control input" size="8" tabindex="2" />
+											<p:watermark for="txcodverificacion"
+												value="ingrese código de verificación" />
+										</div>
+									</div>
+								</div>								
+								<div class="row box-mb">
+								<div class="col-sm-9 text-right box-main-btn"></div>																
+									<div class="col-sm-3 text-right box-main-btn">
+											<div class="form-group">
+   													<div style="height:5px"></div>
+													<input 	type="text" 
+															Class="formulario form-control" 
+															maxlength="6"
+											           		id="defaultReal" 
+											           		name="defaultReal" 
+											           		placeholder="Ingrese el código"  
+											           		style=" text-transform: uppercase;
+											           		font-style: normal;" 
+											           		size="20"  
+											           		tabindex="3" 
+											           		autocomplete="off" 
+											           		/>								    
+						                     	</div>
+									</div>									
+								</div>
+								<BR />
+								<BR />
+								 
+							<div class="row box-mb">
+								<div class="col-sm-12 text-right box-main-btn">
+								<p:commandButton title="Ver Documento"
+											id="btnbuscarxexpedientesdsc"											
+											value="Ver Documento" 
+											icon="icon-search ocultarImgIcon"
+                                            styleClass="btn btn-default btn-sensitive btn-buscar"
+											oncomplete="callCaptcha()"																					
+											actionListener="#{cVerificaExpediente.verDocumentoPrincipal()}"
+											ajax="false"
+											update="mensajeExp,verOficio">
+								</p:commandButton>
+								
+								<p:commandButton title="Limpiar"
+											id="btnlimpiar" 
+											icon="icon-limpiar"	
+											value="Limpiar" 
+											styleClass="btn btn-default btn-sensitive btn-buscar"  
+											onclick="PF('statusDialog').show()"
+											oncomplete="PF('statusDialog').hide();"																				
+											actionListener="#{cVerificaExpediente.limpiar()}"
+											ajax="false"
+											update="mensajeExp,verOficio,txtipoDocumento,txnumerodocumento,txcodverificacion">
+								</p:commandButton>
+								
+								</div>
+								</div>
+
+								<div class="row box-mb">
+									<div class="col-sm-4">
+										<div class="form-group">
+											<p:outputLabel id="lblEncontradoExp"
+												styleClass="control-label"
+												value="#{cVerificaExpediente.mensajeEncontrado0}"></p:outputLabel>
+										</div>
+									</div>
+								</div>
+								<div class="row box-mb">
+									 <div class="col-sm-8 text-left box-main-btn" style="">				
+									</div> 
+									
+									<div class="col-sm-4 text-right box-main-btn" style="">
+										<div class="form-group">
+											<div style="height: 15px"></div>
+											<!-- <img src="../resources/img/information.png" alt="" /> -->
+											<h:outputText value="  Navegadores Recomendados "
+												style="font-style: italic; font-size: 13px;" />												
+												<img height="30px" src="../resources/img/navegadores.png"/>
+										</div>
+									</div>
+									<div class="col-sm-4 text-right box-main-btn" style="">
+										<div class="form-group">											
+										</div>
+									</div>
+								</div>
+								
+								
+							</fieldset>
+							<!-- /h:form-->
+						</p:panel>
+					</p:tab>
+				</p:tabView>
+				
+				<div class="row box-mb">
+
+					<div class="col-sm-12 box-table-class">
+						<div class="col-sm-12 box-btn-tab text-right box-main-btn xx_box-btn">
+							
+						</div>
+					</div>
+
+					<div id="main-login" class="col-sm-12 box-table-class">
+						<div class="col-xs-12 colorBlack">
+						
+						</div>
+					</div>
+				</div>
+			</h:form>
+
+			<p:dialog widgetVar="statusDialog" modal="true" draggable="false"
+					closable="false" resizable="false" showHeader="false">
+					<p:graphicImage value="../resources/img/loadingbar.gif" />
+			</p:dialog>
+			
+			<p:dialog header="Visualización de Documento" id="dlg0"
+				widgetVar="dlg0"  height="520" width="900">
+				<h:form id="verOficio">
+					<fieldset>								
+						<div class="row box-mb">	
+							<div class="row box-mb">																	
+								<div class="col-sm-8" style="">
+									<object type="application/pdf" id="resolucion"
+										data="#{request.contextPath}/#{cVerificaExpediente.urlObject}"
+										width="100%" height="500px">
+									</object>
+								</div>
+								<div class="col-sm-4" style="">
+									
+									<!-- inicio -->
+									<div class="row box-mb">
+		                         	<div class="col-sm-12 box-table-class">
+		                                <p:dataTable  id="tblItems" 
+		                                                var="registro" 
+		                                                value="#{cVerificaExpediente.listAnexo}"  
+		                                                rowKey="#{item.id}" 
+		                                                paginator="true"
+		                                                paginatorPosition="top"
+		                                                rowsPerPageTemplate="10,20,30,40,50"
+		                                                rowIndexVar="item"
+		                                                rows="10"
+		                                                style="text-align:center"
+		                                                emptyMessage="No existen registros">
+				 
+		                                                <p:column headerText="N&#186; Doc."> 
+		                                                    <h:outputText value="#{registro.de_det}" />
+		                                                </p:column>
+		           
+														<p:column headerText="Documento" style="width:80px;text-align:center">
+		                                                
+		                                                    <p:commandButton    actionListener="#{cVerificaExpediente.descargarFileReporte(registro)}"
+		                                                                        title="Descargar"
+		                                                                        ajax="false"
+		                                                                        icon="ui-icon ui-icon-arrowthickstop-1-s"
+		                                                                        rendered="#{registro.de_det != null}"
+		                                                                        styleClass="colorSuccess">  
+		                                                                 		<p:fileDownload value="#{cVerificaExpediente.streamedContent}" />
+		                                                    </p:commandButton>
+		                                                </p:column>
+		                                </p:dataTable>                                               
+		                            </div>
+		                      	 </div>
+									<!-- fin -->
+								</div>
+							</div>
+						</div>
+					</fieldset>
+					
+				</h:form>
+			</p:dialog>
+
+		</div>
+	</ui:define>
+
+</ui:composition>
